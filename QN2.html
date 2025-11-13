@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Drawing App</title></head>
+<body>
+<h2>Draw Here</h2>
+<canvas id="board" width="400" height="300" style="border:1px solid black;"></canvas><br>
+<button onclick="save()">Save</button>
+
+<script>
+let canvas = document.getElementById("board");
+let ctx = canvas.getContext("2d");
+let draw = false;
+
+canvas.onmousedown = () => draw = true;
+canvas.onmouseup = () => draw = false;
+canvas.onmousemove = e => {
+  if (!draw) return;
+  ctx.lineTo(e.offsetX, e.offsetY);
+  ctx.stroke();
+};
+function save() {
+  let img = canvas.toDataURL();
+  let a = document.createElement("a");
+  a.href = img;
+  a.download = "drawing.png";
+  a.click();
+}
+</script>
+</body>
+</html>
