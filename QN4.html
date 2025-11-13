@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dynamic Table</title></head>
+<body>
+<h2>Dynamic Table</h2>
+<input id="search" placeholder="Search..." onkeyup="filter()">
+<table border="1" id="data">
+<tr><th onclick="sortTable(0)">Name</th><th onclick="sortTable(1)">Age</th></tr>
+<tr><td>Surya</td><td>22</td></tr>
+<tr><td>Arun</td><td>25</td></tr>
+<tr><td>Kavi</td><td>20</td></tr>
+</table>
+
+<script>
+function filter() {
+  let v = document.getElementById("search").value.toLowerCase();
+  for (let row of document.querySelectorAll("#data tr:not(:first-child)")) {
+    row.style.display = row.innerText.toLowerCase().includes(v) ? "" : "none";
+  }
+}
+function sortTable(n) {
+  let rows = Array.from(document.querySelectorAll("#data tr:nth-child(n+2)"));
+  rows.sort((a,b)=>a.cells[n].innerText.localeCompare(b.cells[n].innerText));
+  rows.forEach(r=>document.getElementById("data").appendChild(r));
+}
+</script>
+</body>
+</html>
