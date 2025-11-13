@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Photo Editor</title></head>
+<body>
+<h2>Photo Editor</h2>
+<input type="file" id="imgInput"><br><br>
+<img id="photo" width="300"><br><br>
+<button onclick="applyFilter('grayscale(100%)')">Grayscale</button>
+<button onclick="applyFilter('brightness(150%)')">Brighten</button>
+<button onclick="applyFilter('none')">Reset</button>
+
+<script>
+let img = document.getElementById("photo");
+document.getElementById("imgInput").onchange = e => {
+  img.src = URL.createObjectURL(e.target.files[0]);
+};
+function applyFilter(f) { img.style.filter = f; }
+</script>
+</body>
+</html>
