@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Event Manager</title></head>
+<body>
+<h2>Event Manager</h2>
+<input type="date" id="date">
+<input type="text" id="event" placeholder="Event name">
+<button onclick="addEvent()">Add</button>
+<ul id="list"></ul>
+
+<script>
+function addEvent() {
+  let date = document.getElementById("date").value;
+  let event = document.getElementById("event").value;
+  if(date && event){
+    let li = document.createElement("li");
+    li.textContent = `${date} - ${event}`;
+    document.getElementById("list").appendChild(li);
+    document.getElementById("event").value = "";
+  }
+}
+</script>
+</body>
+</html>
